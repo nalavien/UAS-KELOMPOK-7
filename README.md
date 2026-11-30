@@ -24,3 +24,12 @@
 | FAIZ RAMADHAN <br> 263140700111030 <br> [@paizz77](https://github.com/paizz77) | - 1.4 Abstraction: Menentukan informasi dan proses penting yang diperlukan dalam sistem serta mengabaikan detail yang tidak relevan. <br> - 3.1 Seleksi Kondisi: Mengidentifikasi dan menjelaskan penggunaan percabangan if, else if, else, dan/atau switch dalam kode program. |
 | UMMU NABILA <br> 263140700111001 <br> [@nalavien](https://github.com/nalavien) | - 1.5 Algorithmic Thinking (Menu Utama): Menyusun langkah-langkah algoritma Menu Utama dari awal program hingga selesai. <br> - 2.2 Keterangan Alur: Menjelaskan tahapan proses berdasarkan flowchart Menu Utama. <br> - 3.1 Tipe Data & Variabel: Mengidentifikasi dan menjelaskan tipe data serta variabel yang digunakan dalam kode program. |
 | **Semua Anggota** | - Menyepakati alur Menu Utama aplikasi. <br> - Memeriksa dan memastikan kesesuaian flowchart dengan algoritma dan alur program. <br> - Mengambil dan memasukkan Screenshot 1 (Menu Utama) pada bagian 3.3. <br> - Melakukan pengecekan dan revisi terhadap hasil pekerjaan masing-masing. <br> - Berkoordinasi dan saling membantu dalam menyelesaikan Progress 2. |
+
+### Progress 3 — Senin, 30 November 2026
+
+| Anggota | Pembagian Tugas |
+|---|---|
+| **UMMU NABILA** | - 1.5 Langkah Algoritma Create (menambahkan pesanan).<br>- 3.3 Screenshot 2 (Create dan validasi input). |
+| **FAIZ RAMADHAN** | - Memperbarui 3.1 dan 3.2 sesuai implementasi Create.<br>- Membantu menguji hasil Create dan memastikan data pesanan tersimpan dengan benar. |
+| **KIFAYATUS SA'DIYAH TAUFIK** | - Membantu menguji validasi input pada fitur Create.<br>- Memeriksa kesesuaian data pesanan dengan kebutuhan fitur Update dan Delete. |
+| **Tugas Bersama** | - Memastikan fitur Create dapat dijalankan tanpa error.<br>- Menguji input yang benar maupun input yang tidak valid.<br>- Memastikan data pesanan berhasil disimpan ke dalam array.<br>- Melakukan commit dan push hasil pekerjaan ke branch masing-masing. |
