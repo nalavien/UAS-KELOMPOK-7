@@ -389,6 +389,95 @@ function tambahPesanan(): void {
     console.log("======================================");
 }
 
+// FITUR READ / LIHAT PESANAN
+// Fungsi untuk menampilkan rincian satu pesanan.
+function tampilkanDetailPesanan(pesanan: Pesanan): void {
+    console.log("\n======================================");
+    console.log("            DETAIL PESANAN");
+    console.log("======================================");
+    console.log(`ID Pesanan       : ${pesanan.id}`);
+    console.log(`Nama Pelanggan   : ${pesanan.pelanggan}`);
+    console.log(`Menu             : ${pesanan.menu}`);
+    console.log(`Topping          : ${pesanan.topping}`);
+    console.log(`Jumlah Porsi     : ${pesanan.porsi}`);
+    console.log("\nMenu Tambahan:");
+
+    if (pesanan.tambahan.length === 0) {
+        console.log("- Tidak ada");
+    } else {
+        for (const item of pesanan.tambahan) {
+            console.log(
+                `- ${item.nama} x${item.jumlah} = ${formatRupiah(item.harga * item.jumlah)}`
+            );
+        }
+    }
+
+    console.log("\n--- PEMBAYARAN ---");
+    console.log(`Metode           : ${pesanan.metode}`);
+    console.log(`Kasir            : Kasir ${pesanan.kasir}`);
+    console.log(`Subtotal         : ${formatRupiah(pesanan.subtotal)}`);
+    console.log(`Diskon           : ${formatRupiah(pesanan.diskon)}`);
+    console.log(`Total Pembayaran : ${formatRupiah(pesanan.total)}`);
+    console.log(`Uang Dibayarkan  : ${formatRupiah(pesanan.dibayar)}`);
+    console.log(`Kembalian        : ${formatRupiah(pesanan.kembalian)}`);
+    console.log("======================================");
+}
+
+// Fungsi untuk menampilkan seluruh pesanan dan detail berdasarkan ID.
+function lihatPesanan(): void {
+    console.log("\n======================================");
+    console.log("          DAFTAR SELURUH PESANAN");
+    console.log("======================================");
+
+    // Memeriksa apakah data pesanan masih kosong.
+    if (daftarPesanan.length === 0) {
+        console.log("[INFO] Belum ada data pesanan yang tersimpan.");
+        return;
+    }
+
+    // Menampilkan ringkasan setiap pesanan sambil menjumlahkan pendapatan.
+    let totalPendapatan: number = 0;
+    for (const p of daftarPesanan) {
+        console.log(`ID Pesanan       : ${p.id}`);
+        console.log(`Nama Pelanggan   : ${p.pelanggan}`);
+        console.log(`Menu             : ${p.menu} (${p.topping})`);
+        console.log(`Jumlah Porsi     : ${p.porsi}`);
+        console.log(`Metode           : ${p.metode} (Kasir ${p.kasir})`);
+        console.log(`Total Pembayaran : ${formatRupiah(p.total)}`);
+        console.log("--------------------------------------");
+        totalPendapatan += p.total;
+    }
+
+    // Menampilkan jumlah pesanan dan total pendapatan.
+    console.log(`Jumlah Pesanan   : ${daftarPesanan.length} pesanan`);
+    console.log(`Total Pendapatan : ${formatRupiah(totalPendapatan)}`);
+    console.log("======================================");
+
+    // Mengulang permintaan ID sampai pengguna menekan Enter.
+    let lanjut: boolean = true;
+    while (lanjut) {
+        const input: string = readlineSync.question(
+            "\nMasukkan ID pesanan untuk lihat detail (Enter untuk kembali): "
+        );
+
+        if (input.trim() === "") {
+            lanjut = false;
+        } else {
+            const idCari: number = Number(input);
+            // Mencari pesanan berdasarkan ID.
+            const ditemukan: Pesanan | undefined = daftarPesanan.find(
+                (p: Pesanan) => p.id === idCari
+            );
+
+            if (!Number.isInteger(idCari) || ditemukan === undefined) {
+                console.log(`[!] Pesanan dengan ID "${input.trim()}" tidak ditemukan.`);
+            } else {
+                tampilkanDetailPesanan(ditemukan);
+            }
+        }
+    }
+}
+
 // PROSES PILIHAN MENU
 // Fungsi untuk menjalankan fitur berdasarkan pilihan.
 function prosesMenu(pilihan: number): void {
@@ -398,7 +487,8 @@ function prosesMenu(pilihan: number): void {
             tambahPesanan();
             break;
         case 2:
-            console.log("\nFitur Read belum dikembangkan.");
+            // Menjalankan fitur lihat pesanan.
+            lihatPesanan();
             break;
         case 3:
             console.log("\nFitur Update belum dikembangkan.");
