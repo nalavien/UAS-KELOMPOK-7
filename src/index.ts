@@ -435,35 +435,25 @@ function lihatPesanan(): void {
         return;
     }
 
-// Menampilkan rincian setiap pesanan.
-    for (const p of daftarPesanan) {
-        tampilkanDetailPesanan(p);
-    }
-
-    // Menghitung total pendapatan dari seluruh pesanan.
+    // Menampilkan ringkasan setiap pesanan sambil menjumlahkan pendapatan.
     let totalPendapatan: number = 0;
     for (const p of daftarPesanan) {
+        console.log(`ID Pesanan       : ${p.id}`);
+        console.log(`Nama Pelanggan   : ${p.pelanggan}`);
+        console.log(`Menu             : ${p.menu} (${p.topping})`);
+        console.log(`Jumlah Porsi     : ${p.porsi}`);
+        console.log(`Metode           : ${p.metode} (Kasir ${p.kasir})`);
+        console.log(`Total Pembayaran : ${formatRupiah(p.total)}`);
+        console.log("--------------------------------------");
         totalPendapatan += p.total;
     }
 
-    // Menampilkan ringkasan seluruh pesanan.
-    console.log("\n======================================");
-    console.log("           RINGKASAN PESANAN");
-    console.log("======================================");
+    // Menampilkan jumlah pesanan dan total pendapatan.
     console.log(`Jumlah Pesanan   : ${daftarPesanan.length} pesanan`);
     console.log(`Total Pendapatan : ${formatRupiah(totalPendapatan)}`);
     console.log("======================================");
-}
-    // Menghitung total pendapatan dari seluruh pesanan.
-    let totalPendapatan: number = 0;
-    for (const p of daftarPesanan) {
-        totalPendapatan += p.total;
-    }
 
-    console.log(`Jumlah Pesanan   : ${daftarPesanan.length} pesanan`);
-    console.log(`Total Pendapatan : ${formatRupiah(totalPendapatan)}`);
-
-   // Mengulang permintaan ID sampai pengguna menekan Enter.
+    // Mengulang permintaan ID sampai pengguna menekan Enter.
     let lanjut: boolean = true;
     while (lanjut) {
         const input: string = readlineSync.question(
@@ -486,6 +476,7 @@ function lihatPesanan(): void {
             }
         }
     }
+}
 
 // PROSES PILIHAN MENU
 // Fungsi untuk menjalankan fitur berdasarkan pilihan.
