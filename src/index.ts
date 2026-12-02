@@ -463,11 +463,6 @@ function lihatPesanan(): void {
     console.log(`Jumlah Pesanan   : ${daftarPesanan.length} pesanan`);
     console.log(`Total Pendapatan : ${formatRupiah(totalPendapatan)}`);
 
-    // Meminta ID pesanan untuk melihat detail (Enter untuk kembali).
-    const input: string = readlineSync.question(
-        "\nMasukkan ID pesanan untuk lihat detail (Enter untuk kembali): "
-    );
-
    // Mengulang permintaan ID sampai pengguna menekan Enter.
     let lanjut: boolean = true;
     while (lanjut) {
