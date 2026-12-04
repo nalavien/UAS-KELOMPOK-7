@@ -478,6 +478,76 @@ function lihatPesanan(): void {
     }
 }
 
+// FITUR DELETE / HAPUS PESANAN
+// Fungsi untuk menghapus data pesanan berdasarkan ID dengan konfirmasi pelanggan.
+function hapusPesanan(): void {
+    console.log("\n======================================");
+    console.log("            HAPUS PESANAN");
+    console.log("======================================");
+
+    // Memeriksa apakah daftar pesanan masih kosong.
+    if (daftarPesanan.length === 0) {
+        console.log("[INFO] Belum ada data pesanan yang tersimpan.");
+        return;
+    }
+
+    // Menampilkan daftar pesanan singkat agar kasir mudah melihat ID yang akan dihapus.
+    console.log("Daftar Pesanan Tersedia:");
+    for (const p of daftarPesanan) {
+        console.log(`- ID ${p.id}: ${p.pelanggan} | ${p.menu} (${formatRupiah(p.total)})`);
+    }
+
+    // Meminta input ID pesanan yang akan dihapus.
+    const idHapus: number = inputAngka(
+        "\nMasukkan ID pesanan yang akan dihapus: ",
+        1,
+        idBerikutnya - 1
+    );
+
+    // Mencari indeks posisi pesanan di dalam array daftarPesanan menggunakan findIndex.
+    const indeksPesanan: number = daftarPesanan.findIndex(
+        (p: Pesanan) => p.id === idHapus
+    );
+
+    // Jika indeks bernilai -1, artinya ID tersebut tidak ditemukan di dalam array.
+    if (indeksPesanan === -1) {
+        console.log(`[!] Pesanan dengan ID ${idHapus} tidak ditemukan.`);
+        return;
+    }
+
+    // Mengambil objek pesanan yang ditemukan untuk ditampilkan detailnya sebelum dihapus.
+    const pesananDihapus: Pesanan | undefined = daftarPesanan[indeksPesanan];
+    if (pesananDihapus === undefined) {
+        return;
+    }
+
+    // Menampilkan rincian lengkap pesanan agar tidak salah hapus.
+    tampilkanDetailPesanan(pesananDihapus);
+
+    // Meminta konfirmasi pelanggan/kasir sebelum menghapus data secara permanen.
+    let konfirmasiValid: boolean = false;
+    while (!konfirmasiValid) {
+        const konfirmasi: string = inputTeks(
+            `\nApakah pelanggan "${pesananDihapus.pelanggan}" yakin ingin menghapus pesanan ID ${idHapus}? (y/n): `
+        ).toLowerCase();
+
+        if (konfirmasi === "y" || konfirmasi === "ya") {
+            // Menghapus 1 elemen pesanan dari array daftarPesanan menggunakan splice.
+            daftarPesanan.splice(indeksPesanan, 1);
+            console.log(
+                `\n[SUKSES] Pesanan ID ${idHapus} atas nama "${pesananDihapus.pelanggan}" berhasil dihapus.`
+            );
+            konfirmasiValid = true;
+        } else if (konfirmasi === "n" || konfirmasi === "tidak") {
+            // Membatalkan penghapusan jika pengguna menjawab 'n' atau 'tidak'.
+            console.log("\n[INFO] Penghapusan pesanan dibatalkan.");
+            konfirmasiValid = true;
+        } else {
+            // Menampilkan peringatan jika input konfirmasi selain y/n.
+            console.log("[!] Masukkan 'y' untuk ya atau 'n' untuk batal.");
+        }
+    }
+}
 // PROSES PILIHAN MENU
 // Fungsi untuk menjalankan fitur berdasarkan pilihan.
 function prosesMenu(pilihan: number): void {
@@ -494,8 +564,9 @@ function prosesMenu(pilihan: number): void {
             console.log("\nFitur Update belum dikembangkan.");
             break;
         case 4:
-            console.log("\nFitur Delete belum dikembangkan.");
-            break;
+         // Menjalankan fitur hapus pesanan.
+         hapusPesanan();
+         break;
         case 5:
             console.log("\nFitur Search belum dikembangkan.");
             break;
