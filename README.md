@@ -42,3 +42,12 @@
 | FAIZ RAMADHAN <br> 263140700111030 <br> [@paizz77](https://github.com/paizz77) | - 1.5 Langkah Algoritma Read (menampilkan daftar dan detail pesanan).<br>- 3.1 Baris Pengulangan (loop) dan penggunaan find/findIndex.<br>- 3.3 Screenshot 3 (Read).<br>- Memperbarui 3.2 sesuai implementasi Read. |
 | KIFAYATUS SA'DIYAH TAUFIK <br> 263140700111002 <br> [@Kifayatus](https://github.com/Kifayatus) | - Membantu memeriksa tampilan daftar dan detail pesanan pada fitur Read.<br>- Memastikan data pesanan dapat digunakan oleh fitur Update dan Delete. |
 | Semua Anggota | - Menguji tampilan seluruh daftar pesanan dan detail berdasarkan ID.<br>- Memastikan pesan yang ditampilkan sesuai ketika data masih kosong atau ID tidak ditemukan.<br>- Memastikan penggunaan perulangan dan pencarian data berjalan dengan benar.<br>- Melakukan commit dan push hasil pekerjaan ke branch masing-masing. |
+
+### Progress 5 — Jumat, 4 Desember 2026
+
+| Nama Anggota | Tugas dan Tanggung Jawab |
+|---|---|
+| UMMU NABILA <br> 263140700111001 <br> [@nalavien](https://github.com/nalavien) | - Membantu menguji perubahan dan penghapusan pesanan agar tidak mengganggu data yang sudah dibuat.<br>- Memeriksa kembali kesesuaian data Create setelah dilakukan Update. |
+| FAIZ RAMADHAN <br> 263140700111030 <br> [@paizz77](https://github.com/paizz77) | - Membantu menguji hasil fitur Update dan Delete.<br>- Memastikan data yang diubah atau dihapus tampil dengan benar pada fitur Read. |
+| KIFAYATUS SA'DIYAH TAUFIK <br> 263140700111002 <br> [@Kifayatus](https://github.com/Kifayatus) | - 1.5 Langkah Algoritma Update dan Delete (mengubah dan menghapus pesanan).<br>- 3.1 Baris penggunaan splice/filter.<br>- 3.3 Screenshot 4 (Update) dan Screenshot 5 (Delete).<br>- Memperbarui 3.2 sesuai implementasi Update dan Delete. |
+| Semua Anggota  | - Menguji perubahan data pesanan berdasarkan ID.<br>- Menguji penghapusan pesanan dengan konfirmasi Ya atau Tidak.<br>- Memastikan data yang tidak ditemukan menghasilkan pesan yang sesuai.<br>- Memastikan harga dan total pesanan diperbarui apabila terdapat perubahan.<br>- Melakukan commit dan push hasil pekerjaan ke branch masing-masing. |
