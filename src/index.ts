@@ -739,6 +739,44 @@ function ubahPesanan(): void {
     console.log("\n[SUKSES] Data pesanan berhasil diperbarui dan harga telah dihitung ulang!");
     tampilkanDetailPesanan(pesanan);
 }
+
+// FITUR DELETE / HAPUS PESANAN
+// Fungsi untuk menghapus pesanan berdasarkan ID.
+function hapusPesanan(): void {
+    console.log("\n======================================");
+    console.log("             HAPUS PESANAN");
+    console.log("======================================");
+
+    if (daftarPesanan.length === 0) {
+        console.log("[INFO] Belum ada data pesanan yang tersimpan.");
+        return;
+    }
+
+    console.log("Daftar Pesanan Tersedia:");
+    for (const pesanan of daftarPesanan) {
+        console.log(`- ID ${pesanan.id}: ${pesanan.pelanggan} (${pesanan.menu} x${pesanan.porsi})`);
+    }
+
+    const idHapus: number = inputAngka(
+        "\nMasukkan ID pesanan yang akan dihapus: ",
+        1,
+        idBerikutnya - 1
+    );
+    const indeks: number = daftarPesanan.findIndex(
+        (pesanan: Pesanan) => pesanan.id === idHapus
+    );
+
+    if (indeks === -1) {
+        console.log(`[!] Pesanan dengan ID ${idHapus} tidak ditemukan.`);
+        return;
+    }
+
+    const pesananTerhapus: Pesanan | undefined = daftarPesanan.splice(indeks, 1)[0];
+    if (pesananTerhapus !== undefined) {
+        console.log(`[SUKSES] Pesanan ID ${pesananTerhapus.id} milik ${pesananTerhapus.pelanggan} berhasil dihapus.`);
+    }
+}
+
 // PROSES PILIHAN MENU
 // Fungsi untuk menjalankan fitur berdasarkan pilihan.
 function prosesMenu(pilihan: number): void {
