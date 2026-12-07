@@ -777,6 +777,91 @@ function hapusPesanan(): void {
     }
 }
 
+// FITUR SEARCH / CARI PESANAN
+// Fungsi untuk mencari pesanan berdasarkan kata kunci dan filter tambahan.
+function cariPesanan(): void {
+    console.log("\n======================================");
+    console.log("             CARI PESANAN");
+    console.log("======================================");
+
+    // Memeriksa apakah data pesanan masih kosong.
+    if (daftarPesanan.length === 0) {
+        console.log("[INFO] Belum ada data pesanan yang tersimpan.");
+        return;
+    }
+
+    // Meminta kata kunci, lalu diubah ke huruf kecil agar tidak sensitif huruf besar/kecil.
+    const kataKunci: string = readlineSync
+        .question("Kata kunci (nama pelanggan/menu/topping/menu tambahan, Enter jika semua): ")
+        .trim()
+        .toLowerCase();
+
+    // Filter tambahan 1: metode pembayaran.
+    console.log("\n--- FILTER METODE PEMBAYARAN ---");
+    console.log("1. Semua");
+    console.log("2. Cash");
+    console.log("3. E-Wallet");
+    const filterMetode: number = inputAngka("Pilih filter metode (1-3): ", 1, 3);
+
+    // Filter tambahan 2: rentang nilai berupa total pembayaran minimal.
+    const totalMinimal: number = inputAngka(
+        "Total pembayaran minimal Rp (isi 0 jika tanpa batas): Rp",
+        0,
+        1000000000
+    );
+
+    // Menyaring pesanan yang memenuhi kata kunci dan seluruh filter.
+    const hasil: Pesanan[] = daftarPesanan.filter((p: Pesanan) => {
+        // Mencocokkan kata kunci dengan pelanggan, menu, topping, atau menu tambahan.
+        const cocokTambahan: boolean = p.tambahan.some(
+            (t: MenuTambahan) => t.nama.toLowerCase().includes(kataKunci)
+        );
+        const cocokKata: boolean =
+            kataKunci === "" ||
+            p.pelanggan.toLowerCase().includes(kataKunci) ||
+            p.menu.toLowerCase().includes(kataKunci) ||
+            p.topping.toLowerCase().includes(kataKunci) ||
+            cocokTambahan;
+
+        // Mencocokkan metode pembayaran (1 = semua metode).
+        let cocokMetode: boolean = true;
+        if (filterMetode === 2) {
+            cocokMetode = p.metode === "Cash";
+        } else if (filterMetode === 3) {
+            cocokMetode = p.metode === "E-Wallet";
+        }
+
+        // Mencocokkan total pembayaran minimal.
+        const cocokTotal: boolean = p.total >= totalMinimal;
+
+        return cocokKata && cocokMetode && cocokTotal;
+    });
+
+    // Menampilkan jumlah hasil pencarian.
+    console.log("\n======================================");
+    console.log("           HASIL PENCARIAN");
+    console.log("======================================");
+    console.log(`Jumlah data ditemukan : ${hasil.length} pesanan`);
+
+    // Menampilkan pesan jika tidak ada pesanan yang cocok.
+    if (hasil.length === 0) {
+        console.log("[INFO] Tidak ada pesanan yang sesuai dengan kata kunci dan filter.");
+        return;
+    }
+
+    // Menampilkan ringkasan setiap pesanan hasil pencarian.
+    console.log("--------------------------------------");
+    for (const p of hasil) {
+        console.log(`ID Pesanan       : ${p.id}`);
+        console.log(`Nama Pelanggan   : ${p.pelanggan}`);
+        console.log(`Menu             : ${p.menu} (${p.topping})`);
+        console.log(`Jumlah Porsi     : ${p.porsi}`);
+        console.log(`Metode           : ${p.metode} (Kasir ${p.kasir})`);
+        console.log(`Total Pembayaran : ${formatRupiah(p.total)}`);
+        console.log("--------------------------------------");
+    }
+}
+
 // PROSES PILIHAN MENU
 // Fungsi untuk menjalankan fitur berdasarkan pilihan.
 function prosesMenu(pilihan: number): void {
@@ -793,6 +878,15 @@ function prosesMenu(pilihan: number): void {
             //Menjalankan fitur ubah pesanan
             ubahPesanan();
          break;
+        case 4:
+         // Menjalankan fitur hapus pesanan.
+            hapusPesanan();
+         break;
+        case 5:
+            // Menjalankan fitur cari pesanan.
+            cariPesanan();
+            console.log("\nFitur Update belum dikembangkan.");
+            break;
         case 4:
          // Menjalankan fitur hapus pesanan.
          hapusPesanan();
