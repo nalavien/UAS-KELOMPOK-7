@@ -51,3 +51,12 @@
 | FAIZ RAMADHAN <br> 263140700111030 <br> [@paizz77](https://github.com/paizz77) | - Membantu menguji hasil fitur Update dan Delete.<br>- Memastikan data yang diubah atau dihapus tampil dengan benar pada fitur Read. |
 | KIFAYATUS SA'DIYAH TAUFIK <br> 263140700111002 <br> [@Kifayatus](https://github.com/Kifayatus) | - 1.5 Langkah Algoritma Update dan Delete (mengubah dan menghapus pesanan).<br>- 3.1 Baris penggunaan splice/filter.<br>- 3.3 Screenshot 4 (Update) dan Screenshot 5 (Delete).<br>- Memperbarui 3.2 sesuai implementasi Update dan Delete. |
 | Semua Anggota  | - Menguji perubahan data pesanan berdasarkan ID.<br>- Menguji penghapusan pesanan dengan konfirmasi Ya atau Tidak.<br>- Memastikan data yang tidak ditemukan menghasilkan pesan yang sesuai.<br>- Memastikan harga dan total pesanan diperbarui apabila terdapat perubahan.<br>- Melakukan commit dan push hasil pekerjaan ke branch masing-masing. |
+
+### Progress 6 — Senin, 7 Desember 2026
+
+| Nama Anggota | Tugas dan Tanggung Jawab |
+|---|---|
+| UMMU NABILA <br> 263140700111001 <br> [@nalavien](https://github.com/nalavien) | - Membantu memeriksa kesesuaian fitur Search dengan data pesanan yang dibuat.<br>- Memastikan alur Menu Utama dan Create tetap sesuai dengan rancangan aplikasi. |
+| FAIZ RAMADHAN <br> 263140700111030 <br> [@paizz77](https://github.com/paizz77) | - 1.5 Langkah Algoritma Search (mencari pesanan berdasarkan kata kunci dan filter).<br>- Melengkapi baris 3.1 yang berkaitan dengan Search.<br>- 3.3 Screenshot 6 (Search).<br>- Menyesuaikan Bab I dan Bab II apabila terdapat perubahan rancangan.<br>- Memperbarui 3.2 sesuai implementasi Search. |
+| KIFAYATUS SA'DIYAH TAUFIK <br> 263140700111002 <br> [@Kifayatus](https://github.com/Kifayatus)  | - Membantu pengujian fitur Search.<br>- Memeriksa kelengkapan penggunaan splice/filter pada fitur Delete.<br>- Membantu memastikan fitur Update dan Delete berjalan sesuai rancangan. |
+| Semua Anggota | - Menguji pencarian pesanan berdasarkan nama pelanggan atau menu.<br>- Memastikan pencarian tidak membedakan huruf besar dan kecil.<br>- Menguji filter tambahan pada fitur Search.<br>- Memeriksa kelengkapan seluruh materi pemrograman yang diwajibkan pada bagian 3.1.<br>- Memastikan Bab I dan Bab II sesuai dengan implementasi kode terbaru.<br>- Melakukan commit dan push hasil pekerjaan ke branch masing-masing. |
