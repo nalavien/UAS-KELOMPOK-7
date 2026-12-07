@@ -885,6 +885,13 @@ function prosesMenu(pilihan: number): void {
         case 5:
             // Menjalankan fitur cari pesanan.
             cariPesanan();
+            console.log("\nFitur Update belum dikembangkan.");
+            break;
+        case 4:
+            console.log("\nFitur Delete belum dikembangkan.");
+            break;
+        case 5:
+            console.log("\nFitur Search belum dikembangkan.");
             break;
         case 6:
             // Menghentikan perulangan program.
