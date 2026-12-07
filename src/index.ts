@@ -888,8 +888,9 @@ function prosesMenu(pilihan: number): void {
             console.log("\nFitur Update belum dikembangkan.");
             break;
         case 4:
-            console.log("\nFitur Delete belum dikembangkan.");
-            break;
+         // Menjalankan fitur hapus pesanan.
+         hapusPesanan();
+         break;
         case 5:
             console.log("\nFitur Search belum dikembangkan.");
             break;
